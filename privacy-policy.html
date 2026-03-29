@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chính sách Bảo mật - Habit Tracker Daily</title>
+  <meta name="description" content="Chính sách bảo mật của ứng dụng Habit Tracker Daily trên iOS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #7C3AED; --primary-light: #A78BFA; --bg: #0F0B1A;
+      --surface: #1A1429; --text: #F1F0F5; --text-muted: #A09CB0;
+      --gradient: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+      --border: rgba(124, 58, 237, 0.15);
+    }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .bg-glow { position: fixed; top: -200px; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+    .container { max-width: 800px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    nav { padding: 20px 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--text); }
+    .logo-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    nav ul { list-style: none; display: flex; gap: 32px; }
+    nav a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: var(--text); }
+    .page-header { padding: 60px 0 40px; text-align: center; }
+    .page-header h1 { font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, #fff 0%, var(--primary-light) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; }
+    .page-header p { color: var(--text-muted); font-size: 1rem; }
+    .content { padding-bottom: 80px; }
+    .content section { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; margin-bottom: 20px; }
+    .content h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 16px; color: var(--primary-light); }
+    .content p, .content li { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 12px; }
+    .content ul { padding-left: 20px; }
+    .content li { margin-bottom: 8px; }
+    .content strong { color: var(--text); }
+    .update-badge { display: inline-block; padding: 6px 16px; border-radius: 100px; background: rgba(124,58,237,0.1); border: 1px solid var(--border); color: var(--primary-light); font-size: 0.8rem; font-weight: 500; margin-bottom: 24px; }
+    footer { padding: 40px 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    footer p, footer a { color: var(--text-muted); font-size: 0.85rem; text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    .footer-links { display: flex; gap: 24px; }
+    @media (max-width: 640px) { nav ul { gap: 16px; } footer { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="container">
+    <nav>
+      <a href="index.html" class="logo"><div class="logo-icon">🔥</div> Habit Tracker Daily</a>
+      <ul>
+        <li><a href="privacy-policy.html">Chính sách</a></li>
+        <li><a href="support.html">Hỗ trợ</a></li>
+      </ul>
+    </nav>
+
+    <div class="page-header">
+      <h1>Chính sách Bảo mật</h1>
+      <p>Privacy Policy — Habit Tracker Daily</p>
+    </div>
+
+    <div class="content">
+      <span class="update-badge">📅 Cập nhật lần cuối: 29/03/2026</span>
+
+      <section>
+        <h2>1. Giới thiệu</h2>
+        <p>Chào mừng bạn đến với <strong>Habit Tracker Daily</strong> ("Ứng dụng"). Chúng tôi cam kết bảo vệ quyền riêng tư của bạn. Chính sách bảo mật này giải thích cách chúng tôi thu thập, sử dụng và bảo vệ thông tin khi bạn sử dụng ứng dụng.</p>
+        <p>Ứng dụng được phát triển bởi <strong>Nguyen Van Hieu</strong> ("chúng tôi", "của chúng tôi").</p>
+      </section>
+
+      <section>
+        <h2>2. Thông tin chúng tôi thu thập</h2>
+        <p>Habit Tracker Daily được thiết kế với nguyên tắc <strong>"privacy-first"</strong>. Ứng dụng hoạt động chủ yếu trên thiết bị của bạn:</p>
+        <ul>
+          <li><strong>Dữ liệu thói quen:</strong> Tên thói quen, lịch hoàn thành, chuỗi streak — tất cả được lưu trữ <strong>cục bộ trên thiết bị</strong> của bạn.</li>
+          <li><strong>Dữ liệu sức khỏe (HealthKit):</strong> Nếu bạn cho phép, ứng dụng đọc dữ liệu nhịp tim từ Apple HealthKit. Dữ liệu này <strong>không bao giờ</strong> rời khỏi thiết bị của bạn và không được gửi đến bất kỳ máy chủ nào.</li>
+          <li><strong>Thông báo:</strong> Nếu bạn bật nhắc nhở, ứng dụng sử dụng hệ thống thông báo cục bộ của iOS.</li>
+        </ul>
+        <p>Chúng tôi <strong>không thu thập</strong> thông tin cá nhân, email, tên, địa chỉ hay bất kỳ dữ liệu định danh nào.</p>
+      </section>
+
+      <section>
+        <h2>3. Cách sử dụng dữ liệu</h2>
+        <p>Dữ liệu bạn tạo trong ứng dụng chỉ được sử dụng để:</p>
+        <ul>
+          <li>Hiển thị lịch theo dõi thói quen và thống kê cá nhân</li>
+          <li>Tính toán chuỗi streak và tỷ lệ hoàn thành</li>
+          <li>Hiển thị biểu đồ nhịp tim (nếu được cấp quyền HealthKit)</li>
+          <li>Gửi nhắc nhở cục bộ theo lịch bạn đã thiết lập</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Chia sẻ dữ liệu với bên thứ ba</h2>
+        <p>Chúng tôi <strong>không chia sẻ, bán hay chuyển giao</strong> bất kỳ dữ liệu nào của bạn cho bên thứ ba. Tất cả dữ liệu được lưu trữ hoàn toàn trên thiết bị của bạn.</p>
+      </section>
+
+      <section>
+        <h2>5. Bảo mật dữ liệu</h2>
+        <p>Vì dữ liệu được lưu trữ cục bộ trên thiết bị, bảo mật phụ thuộc vào các biện pháp bảo vệ của thiết bị (mã khóa, Face ID, Touch ID). Chúng tôi khuyến khích bạn luôn cập nhật iOS và sử dụng mật khẩu mạnh.</p>
+      </section>
+
+      <section>
+        <h2>6. Quyền của bạn</h2>
+        <p>Bạn có toàn quyền kiểm soát dữ liệu:</p>
+        <ul>
+          <li><strong>Xóa dữ liệu:</strong> Xóa ứng dụng sẽ xóa toàn bộ dữ liệu.</li>
+          <li><strong>Quyền HealthKit:</strong> Bạn có thể thu hồi quyền truy cập HealthKit bất kỳ lúc nào trong Cài đặt > Sức khỏe > Quyền truy cập dữ liệu.</li>
+          <li><strong>Thông báo:</strong> Quản lý thông báo trong Cài đặt > Thông báo > Habit Tracker Daily.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. Đối tượng sử dụng</h2>
+        <p>Ứng dụng không được thiết kế cho trẻ em dưới 13 tuổi. Chúng tôi không cố ý thu thập thông tin từ trẻ em.</p>
+      </section>
+
+      <section>
+        <h2>8. Thay đổi chính sách</h2>
+        <p>Chúng tôi có thể cập nhật chính sách bảo mật này theo thời gian. Mọi thay đổi sẽ được đăng tại trang này với ngày cập nhật mới. Việc bạn tiếp tục sử dụng ứng dụng sau khi thay đổi có nghĩa là bạn đồng ý với chính sách mới.</p>
+      </section>
+
+      <section>
+        <h2>9. Liên hệ</h2>
+        <p>Nếu bạn có câu hỏi về chính sách bảo mật này, vui lòng liên hệ:</p>
+        <ul>
+          <li><strong>Email:</strong> hieu1887874466@gmail.com</li>
+          <li><strong>Trang hỗ trợ:</strong> <a href="support.html" style="color: var(--primary-light);">Trang hỗ trợ</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>
+      <p>&copy; 2024 Nguyen Van Hieu. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="support.html">Hỗ trợ</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

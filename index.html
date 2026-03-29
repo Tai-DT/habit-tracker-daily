@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Tracker Daily - Theo dõi thói quen hằng ngày</title>
+  <meta name="description" content="Xây dựng thói quen bền vững với lịch theo dõi, chuỗi ngày liên tiếp, nhắc nhở hằng ngày và thống kê nhịp tim ngay trên iPhone.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #7C3AED;
+      --primary-light: #A78BFA;
+      --primary-dark: #5B21B6;
+      --accent: #F59E0B;
+      --bg: #0F0B1A;
+      --surface: #1A1429;
+      --surface-2: #251E3A;
+      --text: #F1F0F5;
+      --text-muted: #A09CB0;
+      --gradient: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+      --glass: rgba(124, 58, 237, 0.08);
+      --border: rgba(124, 58, 237, 0.15);
+    }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .bg-glow {
+      position: fixed; top: -200px; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    nav {
+      padding: 20px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--text); }
+    .logo-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--gradient); display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    nav ul { list-style: none; display: flex; gap: 32px; }
+    nav a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: var(--text); }
+    .hero {
+      text-align: center; padding: 100px 0 80px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 20px; border-radius: 100px;
+      background: var(--glass); border: 1px solid var(--border);
+      font-size: 0.85rem; color: var(--primary-light); font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .badge::before { content: '🔥'; }
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800;
+      line-height: 1.15; margin-bottom: 20px;
+      background: linear-gradient(135deg, #fff 0%, var(--primary-light) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.15rem; color: var(--text-muted); max-width: 580px; margin: 0 auto 40px;
+    }
+    .cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 32px; border-radius: 14px; font-weight: 600; font-size: 1rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.3s ease;
+    }
+    .btn-primary {
+      background: var(--gradient); color: #fff;
+      box-shadow: 0 4px 24px rgba(124,58,237,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(124,58,237,0.5); }
+    .btn-secondary {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface); border-color: var(--primary-light); }
+    .features {
+      padding: 80px 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
+    }
+    .feature-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 32px;
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover { transform: translateY(-4px); border-color: var(--primary-light); background: var(--surface-2); }
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--glass); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 20px;
+    }
+    .feature-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
+    footer {
+      padding: 48px 0; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    footer p { color: var(--text-muted); font-size: 0.85rem; }
+    footer a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    footer a:hover { color: var(--text); }
+    .footer-links { display: flex; gap: 24px; }
+    @media (max-width: 640px) {
+      nav ul { gap: 16px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="container">
+    <nav>
+      <a href="/" class="logo">
+        <div class="logo-icon">🔥</div>
+        Habit Tracker Daily
+      </a>
+      <ul>
+        <li><a href="privacy-policy.html">Chính sách</a></li>
+        <li><a href="support.html">Hỗ trợ</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <div class="badge">Có mặt trên App Store</div>
+      <h1>Xây dựng thói quen<br>tốt mỗi ngày</h1>
+      <p>Theo dõi thói quen hằng ngày, duy trì chuỗi streak, nhắc nhở thông minh và theo dõi sức khỏe với thống kê nhịp tim — tất cả trong một ứng dụng.</p>
+      <div class="cta-group">
+        <a href="#" class="btn btn-primary">🍎 Tải trên App Store</a>
+        <a href="support.html" class="btn btn-secondary">💬 Liên hệ hỗ trợ</a>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h3>Theo dõi thói quen</h3>
+        <p>Tạo và quản lý nhiều thói quen trong một nơi. Đánh dấu hoàn thành từng ngày một cách dễ dàng.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <h3>Chuỗi Streak</h3>
+        <p>Theo dõi chuỗi ngày liên tiếp để duy trì động lực. Không bỏ cuộc, giữ streak dài nhất!</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Thống kê chi tiết</h3>
+        <p>Xem tổng quan tiến trình, lịch sử hoàn thành và biểu đồ phân tích thói quen theo tuần/tháng.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">❤️</div>
+        <h3>Nhịp tim & Sức khỏe</h3>
+        <p>Tích hợp Apple HealthKit để theo dõi nhịp tim, kết hợp dữ liệu sức khỏe với thói quen hàng ngày.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3>Nhắc nhở thông minh</h3>
+        <p>Thiết lập nhắc nhở cho từng thói quen. Không bao giờ quên thực hiện thói quen quan trọng.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>Đọc sách & Ghi chú</h3>
+        <p>Tích hợp tính năng đọc sách, ghi chú nhanh giúp bạn phát triển bản thân toàn diện.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2024 Nguyen Van Hieu. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="privacy-policy.html">Chính sách bảo mật</a>
+        <a href="support.html">Hỗ trợ</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

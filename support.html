@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hỗ trợ - Habit Tracker Daily</title>
+  <meta name="description" content="Trang hỗ trợ và liên hệ cho ứng dụng Habit Tracker Daily trên iOS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #7C3AED; --primary-light: #A78BFA; --bg: #0F0B1A;
+      --surface: #1A1429; --surface-2: #251E3A; --text: #F1F0F5; --text-muted: #A09CB0;
+      --gradient: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+      --glass: rgba(124, 58, 237, 0.08); --border: rgba(124, 58, 237, 0.15);
+    }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .bg-glow { position: fixed; top: -200px; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+    .container { max-width: 800px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    nav { padding: 20px 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--text); }
+    .logo-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    nav ul { list-style: none; display: flex; gap: 32px; }
+    nav a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: var(--text); }
+    .page-header { padding: 60px 0 40px; text-align: center; }
+    .page-header h1 { font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, #fff 0%, var(--primary-light) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; }
+    .page-header p { color: var(--text-muted); font-size: 1rem; }
+    .content { padding-bottom: 80px; }
+
+    .contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+      text-align: center; transition: all 0.3s ease; text-decoration: none; color: var(--text);
+    }
+    .contact-card:hover { transform: translateY(-4px); border-color: var(--primary-light); background: var(--surface-2); }
+    .contact-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+    .contact-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .contact-card p { color: var(--text-muted); font-size: 0.85rem; }
+
+    .faq { margin-top: 16px; }
+    .faq h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; text-align: center; }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      margin-bottom: 12px; overflow: hidden;
+    }
+    .faq-q {
+      padding: 20px 24px; cursor: pointer; font-weight: 600; font-size: 0.95rem;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.2s;
+    }
+    .faq-q:hover { background: var(--surface-2); }
+    .faq-q::after { content: '+'; font-size: 1.3rem; color: var(--primary-light); transition: transform 0.3s; }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease;
+      color: var(--text-muted); font-size: 0.9rem; padding: 0 24px;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 24px 20px; }
+
+    .system-req {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px; margin-top: 32px;
+    }
+    .system-req h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; color: var(--primary-light); }
+    .system-req li { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; list-style: none; padding-left: 0; }
+    .system-req li::before { content: '✓ '; color: #22C55E; font-weight: 700; }
+
+    footer { padding: 40px 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    footer p, footer a { color: var(--text-muted); font-size: 0.85rem; text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    .footer-links { display: flex; gap: 24px; }
+    @media (max-width: 640px) {
+      .contact-cards { grid-template-columns: 1fr; }
+      nav ul { gap: 16px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="container">
+    <nav>
+      <a href="index.html" class="logo"><div class="logo-icon">🔥</div> Habit Tracker Daily</a>
+      <ul>
+        <li><a href="privacy-policy.html">Chính sách</a></li>
+        <li><a href="support.html">Hỗ trợ</a></li>
+      </ul>
+    </nav>
+
+    <div class="page-header">
+      <h1>Hỗ trợ</h1>
+      <p>Chúng tôi luôn sẵn sàng giúp đỡ bạn</p>
+    </div>
+
+    <div class="content">
+      <div class="contact-cards">
+        <a href="mailto:hieu1887874466@gmail.com" class="contact-card">
+          <span class="contact-icon">📧</span>
+          <h3>Email</h3>
+          <p>hieu1887874466@gmail.com</p>
+        </a>
+        <a href="https://github.com/Tai-DT/habit-tracker-daily/issues" target="_blank" class="contact-card">
+          <span class="contact-icon">🐛</span>
+          <h3>Báo lỗi</h3>
+          <p>Mở issue trên GitHub</p>
+        </a>
+      </div>
+
+      <div class="faq">
+        <h2>Câu hỏi thường gặp</h2>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Làm thế nào để tạo thói quen mới?</div>
+          <div class="faq-a">Trên màn hình chính, nhấn nút <strong>"+"</strong> hoặc <strong>"Thêm thói quen"</strong>. Nhập tên thói quen, chọn biểu tượng và tần suất (hàng ngày/tuần), sau đó nhấn Lưu.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Dữ liệu của tôi có được sao lưu không?</div>
+          <div class="faq-a">Dữ liệu hiện tại được lưu cục bộ trên thiết bị. Nếu bạn bật iCloud Backup trong Cài đặt iOS, dữ liệu ứng dụng sẽ được sao lưu cùng bản backup thiết bị.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Tại sao ứng dụng cần quyền truy cập HealthKit?</div>
+          <div class="faq-a">Tính năng theo dõi nhịp tim sử dụng Apple HealthKit để đọc dữ liệu nhịp tim từ Apple Watch hay thiết bị đo. Quyền này là <strong>tùy chọn</strong> — bạn hoàn toàn có thể từ chối mà không ảnh hưởng đến các tính năng khác.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Làm sao để thiết lập nhắc nhở?</div>
+          <div class="faq-a">Khi tạo hoặc chỉnh sửa thói quen, bật tùy chọn <strong>"Nhắc nhở"</strong> và chọn thời gian bạn muốn nhận thông báo. Đảm bảo đã cho phép thông báo trong Cài đặt iOS.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Streak là gì và hoạt động thế nào?</div>
+          <div class="faq-a">Streak (chuỗi) đếm số ngày liên tiếp bạn hoàn thành thói quen. Nếu bạn bỏ lỡ một ngày, chuỗi sẽ bị reset về 0. Hãy cố gắng duy trì chuỗi dài nhất!</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Làm thế nào để xóa một thói quen?</div>
+          <div class="faq-a">Vuốt sang trái trên thói quen trong danh sách và nhấn <strong>"Xóa"</strong>. Lưu ý: thao tác này sẽ xóa toàn bộ lịch sử của thói quen đó và không thể hoàn tác.</div>
+        </div>
+      </div>
+
+      <div class="system-req">
+        <h2>Yêu cầu hệ thống</h2>
+        <ul>
+          <li>iOS 17.0 trở lên</li>
+          <li>iPhone tương thích</li>
+          <li>Apple Watch (tùy chọn, cho tính năng nhịp tim)</li>
+          <li>Khoảng 50MB dung lượng trống</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2024 Nguyen Van Hieu. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="privacy-policy.html">Chính sách bảo mật</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
